@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Dhanush ❤️</title>
+  <style>
+    body {
+      background: pink;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 330px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .yesBtn {
+      background: red;
+      color: white;
+    }
+    .noBtn {
+      background: lightgray;
+    }
+    #no {
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+  <h2>Hi Dhanush ❤️</h2>
+  <p>I have a few questions for you 😌</p>
+  <button class="yesBtn" onclick="next()">Okay 💌</button>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+  const c = document.getElementById("content");
+
+  if (step === 0) {
+    c.innerHTML = `
+      <h3>Do you smile when you see my name pop up? 😊</h3>
+      <button class="yesBtn" onclick="next()">YES 💕</button>
+      <button class="noBtn" onclick="next()">NO 😏</button>
+    `;
+  }
+
+  else if (step === 1) {
+    c.innerHTML = `
+      <h3>Am I your favorite person (don’t lie)? 😌</h3>
+      <button class="yesBtn" onclick="next()">YES ❤️</button>
+      <button class="noBtn" onclick="next()">NO 🙄</button>
+    `;
+  }
+
+  else if (step === 2) {
+    c.innerHTML = `
+      <h3>Can you imagine your future without me? 🥺</h3>
+      <button class="yesBtn" onclick="next()">NOPE 😤</button>
+      <button class="noBtn" onclick="next()">Still NO 😅</button>
+    `;
+  }
+
+  else if (step === 3) {
+    c.innerHTML = `
+      <h2>Will you be my Valentine? 💖</h2>
+      <button id="yes" class="yesBtn" onclick="yesClicked()">YES 💌</button>
+      <button id="no" class="noBtn" onmouseover="moveNo()">NO 😢</button>
+    `;
+  }
+
+  step++;
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+    <div class="box">
+      <h1>YAY 😭❤️</h1>
+      <p>
+        Thank you for choosing me,  
+        every single day 💕
+      </p>
+      <h3>Happy Valentine’s Day 💌</h3>
+    </div>
+  `;
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.top = Math.random() * window.innerHeight + "px";
+  no.style.left = Math.random() * window.innerWidth + "px";
+}
+</script>
+
+</body>
+</html>
